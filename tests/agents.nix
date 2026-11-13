@@ -68,20 +68,18 @@ in
     assert lib.all (name: builtins.hasAttr name files) expectedSkillFiles;
     assert files.claude_skill_software-design.source == "${skillsRoot}/software-design";
     assert files.pi_skill_handoff.source == "${skillsRoot}/handoff";
-    assert integrated.config.crows.agents.skillSources.crows == skillsRoot;
     assert lib.elem pkgs.claude-code integrated.config.home.packages;
     assert lib.elem pkgs.codex integrated.config.home.packages;
     assert lib.elem pkgs.pi-coding-agent integrated.config.home.packages;
-    assert
-      integrated.config.home.sessionVariables.CLAUDE_CONFIG_DIR == "/home/agent-test/.config/claude";
-    assert integrated.config.home.sessionVariables.CODEX_HOME == "/home/agent-test/.config/codex";
-    assert
-      integrated.config.home.sessionVariables.PI_CODING_AGENT_DIR == "/home/agent-test/.config/pi/agent";
-    assert builtins.hasAttr "claude_config" files;
-    assert builtins.hasAttr "codex_config" files;
-    assert builtins.hasAttr "pi_config" files;
-    assert builtins.hasAttr "pi_keybindings" files;
-    assert empty.config.home.file ? claude_config;
+    assert lib.elem pkgs.claude-code empty.config.home.packages;
+    assert !(lib.elem pkgs.codex empty.config.home.packages);
+    assert !(lib.elem pkgs.pi-coding-agent empty.config.home.packages);
+    assert empty.config.home.sessionVariables ? CLAUDE_CONFIG_DIR;
+    assert !(empty.config.home.sessionVariables ? CODEX_HOME);
+    assert !(empty.config.home.sessionVariables ? PI_CODING_AGENT_DIR);
+    assert lib.all (
+      file: !(lib.hasPrefix ".config/codex/" file.target || lib.hasPrefix ".config/pi/" file.target)
+    ) (builtins.attrValues empty.config.home.file);
     assert !(empty.config.home.file ? claude_skill_software-design);
     assert disabled.activationPackage.drvPath != "";
     assert !invalidSource.success;

@@ -28,9 +28,20 @@ let
       environment = {
         CLAUDE_CONFIG_DIR = "${config.xdg.configHome}/claude";
       };
-      files.claude_config = {
-        source = ../../configs/agents/AGENTS.md;
-        target = "${config.xdg.configHome}/claude/CLAUDE.md";
+      files = {
+        claude_config = {
+          source = ../../configs/agents/AGENTS.md;
+          target = "${config.xdg.configHome}/claude/CLAUDE.md";
+        };
+        claude_settings = {
+          source = ../../configs/agents/claude_settings.json;
+          target = "${config.xdg.configHome}/claude/settings.json";
+        };
+        claude_statusline = {
+          source = ../../configs/agents/claude_statusline.sh;
+          target = "${config.xdg.configHome}/claude/statusline.sh";
+          executable = true;
+        };
       };
       skillDirectory = "${config.xdg.configHome}/claude/skills";
     };
