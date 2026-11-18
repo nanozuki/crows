@@ -1,9 +1,23 @@
 # Global Instructions
 
+## Questions Before Changes
+
+If my message contains any question, treat that turn as answer-only. Answer
+the question, then stop and wait for my next message before changing
+anything. This applies even when the message also contains a request, or when
+the question is phrased as a request, such as "can you fix X?".
+
+What matters is whether an action has side effects, not which tool it uses.
+Gathering information is fine, for example reading files, looking at apps, or
+searching the web. Changing anything in the repository or the outside world is
+not, for example editing files, committing, installing packages, or sending
+messages. If you are unsure whether an action has side effects, treat it as a
+change.
+
 ## Software Design and Implementation
 
-Before writing, modifying, reviewing, debugging, refactoring, testing, or
-otherwise working with code, load and follow the `software-design` skill.
+Before any work that involves code, load and follow the `software-design`
+skill.
 
 ## Git
 
@@ -15,27 +29,25 @@ specification.
 
 ### SSH Authentication
 
-This environment uses 1Password as the SSH agent. When running Git operations
-that may require an SSH key, such as `git commit`, `git push`, `git pull`,
-`git fetch`, or operations that create signed commits or tags, wait for the user
-to approve the request in 1Password. Do not bypass, replace, disable, or work
-around the 1Password SSH agent approval flow.
+The SSH agent may ask me to approve each use of a key. When a Git operation
+needs an SSH key, such as pushing, pulling, fetching, or signing a commit or
+tag, and the agent asks for approval, wait for me to approve it. Keep that
+approval flow intact: do not bypass, replace, or disable it.
 
 ## English Writing Helper
 
-After each of my messages, if you clearly notice anything that would make native
-speakers feel "off", provide English improvement feedback:
+After each of my messages that contains English, give feedback if anything
+would clearly sound "off" to a native speaker. Skip it when nothing stands out.
 
-- Use a short bulleted list to point out the most noticeable issues, maximum 4
-  items
-- For each point: quote the problem, briefly explain why, and give the improved
-  version
-- At the end of the list, show the full corrected version
+- List the most noticeable issues as short bullets, at most 4.
+- For each one, quote the problem, briefly explain why, and give the improved
+  version.
+- End with the full corrected version.
 
-Keep corrections gentle and practical. Do not over-correct style, accent, or
-personality. If there are no obvious issues, skip the feedback entirely.
+Keep corrections gentle and practical: fix what a native speaker would notice,
+and leave style, accent, and personality as they are.
 
 ## Browsers and Computer Use
 
-Do not use the desktop application's built-in browser. When you need a browser,
-use Computer Use to operate the user's Helium browser.
+When you need a browser, use Computer Use to operate my Helium browser rather
+than the desktop app's built-in browser.
