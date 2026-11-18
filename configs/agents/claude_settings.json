@@ -11,6 +11,7 @@
   "skipWorkflowUsageWarning": true,
   "promptSuggestionEnabled": false,
   "awaySummaryEnabled": false,
+  "autoMemoryEnabled": false,
   "spinnerVerbs": {
     "mode": "replace",
     "verbs": [
