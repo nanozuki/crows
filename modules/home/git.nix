@@ -28,6 +28,11 @@ in
           rb = "rebase -i";
           aa = "add .";
           tg = "tag -s";
+          # Structural diffs on demand. Plain `git diff` keeps patch output so
+          # scripts, `git apply`, and agents still get a standard format.
+          dft = "-c diff.external=difft diff";
+          dlog = "-c diff.external=difft log --ext-diff -p";
+          dshow = "-c diff.external=difft show --ext-diff";
           tree = "log --all --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr, %ad) %C(bold blue)<%an>%Creset' --abbrev-commit --date=short";
         };
         core = {
@@ -68,11 +73,26 @@ in
         );
       };
     };
-    programs.lazygit.enable = true;
+    # Only install `difft`; the git and jj aliases opt into it explicitly.
+    programs.difftastic.enable = true;
+    programs.lazygit = {
+      enable = true;
+      settings.git.diffRenderers = [
+        {
+          type = "extDiff";
+          command = "difft --color=always --background={{colorScheme}} --context={{diffContext}}";
+        }
+      ];
+    };
     programs.jujutsu = {
       enable = true;
       settings = {
         user = user;
+        aliases.dft = [
+          "diff"
+          "--tool"
+          "difft"
+        ];
       };
     };
   };
