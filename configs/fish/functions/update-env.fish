@@ -26,7 +26,8 @@ function update-env --description "update Home Manager, nix-darwin or NixOS, and
 
     if type -q brew
         echo "----==== Homebrew ====----"
-        brew upgrade -y; or return 1
+        # Leave GUI app updates to their own updaters to avoid interrupting work.
+        brew upgrade --formula -y; or return 1
     end
 
     if type -q nixos-rebuild
