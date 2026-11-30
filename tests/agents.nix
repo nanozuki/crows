@@ -13,7 +13,7 @@ let
         {
           home.username = "agent-test";
           home.homeDirectory = "/home/agent-test";
-          home.stateVersion = "26.05";
+          home.stateVersion = "26.11";
           crows.agents = agents;
         }
       ];

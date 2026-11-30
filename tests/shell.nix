@@ -12,7 +12,7 @@ let
         {
           home.username = "shell-test";
           home.homeDirectory = "/home/shell-test";
-          home.stateVersion = "26.05";
+          home.stateVersion = "26.11";
           crows.shell.enable = enable;
         }
       ];
