@@ -20,7 +20,15 @@ return {
     end,
   },
   -- improve vim quickfix UI
-  { 'kevinhwang91/nvim-bqf', ft = 'qf' },
+  {
+    'kevinhwang91/nvim-bqf',
+    ft = 'qf',
+    opts = {
+      preview = {
+        winblend = 0,
+      },
+    },
+  },
   { 'stevearc/quicker.nvim', ft = 'qf', opts = {} },
   -- file tree
   {
