@@ -1,3 +1,4 @@
+# Neovim configuration and editor-specific dependencies.
 {
   config,
   lib,

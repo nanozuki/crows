@@ -1,5 +1,5 @@
-# Shell applications and shared user-level tool directories.
-# Project flakes provide toolchains, language servers, and formatters.
+# Shell applications, shared configuration tools, and user-level tool directories.
+# Project-specific toolchains remain in project development shells.
 {
   config,
   lib,
@@ -63,8 +63,15 @@ in
       // fishFunctionFiles;
       packages = with pkgs; [
         babelfish
-        tokei
         gron
+        lua-language-server
+        nil
+        nixfmt
+        prettier
+        stylua
+        tokei
+        vscode-langservers-extracted
+        yaml-language-server
       ];
       sessionVariables = {
         GOPATH = "${config.xdg.dataHome}/go";

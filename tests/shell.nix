@@ -1,4 +1,4 @@
-# Check shell enablement boundaries and keep project toolchains out of the shared profile.
+# Check shared configuration tools and shell enablement boundaries without project toolchains.
 { home-manager, pkgs }:
 let
   inherit (pkgs) lib;
@@ -27,6 +27,8 @@ let
     "rustc"
     "cargo"
     "rust-analyzer"
+  ];
+  configurationTools = [
     "lua-language-server"
     "stylua"
     "nil"
@@ -37,6 +39,13 @@ let
   ];
 in
 {
+  shellTools =
+    assert lib.all (name: lib.elem name packageNames) configurationTools;
+    assert lib.all (
+      name: !(lib.elem name (map lib.getName disabled.config.home.packages))
+    ) configurationTools;
+    pkgs.runCommand "shell-tools-check" { } "touch $out";
+
   shellDirectories =
     assert !(env ? GOROOT);
     assert !(env ? GOBIN);
