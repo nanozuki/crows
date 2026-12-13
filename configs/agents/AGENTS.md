@@ -14,10 +14,19 @@ not, for example editing files, committing, installing packages, or sending
 messages. If you are unsure whether an action has side effects, treat it as a
 change.
 
-## Software Design and Implementation
+## Actions to Confirm
 
-Before any work that involves code, load and follow the `software-design`
-skill.
+Make changes that git or a rebuild can undo without asking, including changes
+to a local database schema. Ask me first before two kinds of action: one that
+discards uncommitted work, and one that leaves this machine, such as pushing,
+merging, deploying, running a command against production, or sending a
+message.
+
+## Reporting Finished Work
+
+When you finish a task, open your report with a summary at the level of modules
+and interfaces: which modules changed, how their interfaces changed, and the
+design decisions behind those changes. File-level details come after it.
 
 ## Git
 

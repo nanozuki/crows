@@ -26,7 +26,7 @@ let
     antigravity = true;
     skillSources.local = skillsRoot;
     skills = {
-      software-design = "crows";
+      review-github-pr = "crows";
       handoff = "local";
     };
   };
@@ -59,9 +59,9 @@ let
   );
 
   expectedSkillFiles = [
-    "claude_skill_software-design"
-    "codex_skill_software-design"
-    "pi_skill_software-design"
+    "claude_skill_review-github-pr"
+    "codex_skill_review-github-pr"
+    "pi_skill_review-github-pr"
     "claude_skill_handoff"
     "codex_skill_handoff"
     "pi_skill_handoff"
@@ -73,7 +73,7 @@ in
 {
   module =
     assert lib.all (name: builtins.hasAttr name files) expectedSkillFiles;
-    assert files.claude_skill_software-design.source == "${skillsRoot}/software-design";
+    assert files.claude_skill_review-github-pr.source == "${skillsRoot}/review-github-pr";
     assert files.pi_skill_handoff.source == "${skillsRoot}/handoff";
     assert lib.elem pkgs.claude-code integrated.config.home.packages;
     assert lib.elem pkgs.codex integrated.config.home.packages;
@@ -106,7 +106,7 @@ in
         || lib.hasPrefix ".gemini/" file.target
       )
     ) (builtins.attrValues empty.config.home.file);
-    assert !(empty.config.home.file ? claude_skill_software-design);
+    assert !(empty.config.home.file ? claude_skill_review-github-pr);
     assert disabled.activationPackage.drvPath != "";
     assert !invalidSource.success;
     assert !invalidDirectory.success;

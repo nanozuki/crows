@@ -73,7 +73,7 @@ The module contributes the `crows` source, rooted at
 interface as every configured source:
 
 ```nix
-crows.agents.skills.software-design = "crows";
+crows.agents.skills.handoff = "crows";
 ```
 
 Flake inputs supply immutable store paths directly. A non-flake input supports
