@@ -73,6 +73,15 @@ let
       };
       skillDirectory = "${config.xdg.configHome}/pi/agent/skills";
     };
+    # Antigravity CLI documents no XDG support or config-directory variable,
+    # so its state stays under ~/.gemini. The CLI-only global skill directory
+    # keeps these skills out of the Antigravity App.
+    antigravity = {
+      package = pkgs.antigravity-cli;
+      environment = { };
+      files = { };
+      skillDirectory = "${config.home.homeDirectory}/.gemini/antigravity-cli/skills";
+    };
   };
 
   skillSources = cfg.skillSources;
@@ -136,6 +145,7 @@ in
     claude = mkEnableOption "Claude agent integration";
     codex = mkEnableOption "Codex agent integration";
     pi = mkEnableOption "Pi agent integration";
+    antigravity = mkEnableOption "Antigravity CLI agent integration";
 
     skillSources = mkOption {
       type = types.attrsOf types.path;

@@ -23,6 +23,7 @@ let
     claude = true;
     codex = true;
     pi = true;
+    antigravity = true;
     skillSources.local = skillsRoot;
     skills = {
       software-design = "crows";
@@ -31,6 +32,10 @@ let
   };
   empty = mkHome {
     claude = true;
+  };
+  antigravityOnly = mkHome {
+    antigravity = true;
+    skills.software-design = "crows";
   };
   disabled = mkHome {
     skills.missing = "missing-source";
@@ -60,6 +65,8 @@ let
     "claude_skill_handoff"
     "codex_skill_handoff"
     "pi_skill_handoff"
+    "antigravity_skill_software-design"
+    "antigravity_skill_handoff"
   ];
   files = integrated.config.home.file;
 in
@@ -71,6 +78,20 @@ in
     assert lib.elem pkgs.claude-code integrated.config.home.packages;
     assert lib.elem pkgs.codex integrated.config.home.packages;
     assert lib.elem pkgs.pi-coding-agent integrated.config.home.packages;
+    assert lib.elem pkgs.antigravity-cli integrated.config.home.packages;
+    assert lib.elem pkgs.antigravity-cli antigravityOnly.config.home.packages;
+    assert
+      builtins.attrNames antigravityOnly.config.home.sessionVariables
+      == builtins.attrNames disabled.config.home.sessionVariables;
+    assert
+      builtins.attrNames antigravityOnly.config.home.file
+      == builtins.attrNames (
+        disabled.config.home.file // { antigravity_skill_software-design = null; }
+      );
+    assert
+      antigravityOnly.config.home.file.antigravity_skill_software-design.target
+      == ".gemini/antigravity-cli/skills/software-design";
+    assert !(lib.elem pkgs.antigravity-cli empty.config.home.packages);
     assert lib.elem pkgs.claude-code empty.config.home.packages;
     assert !(lib.elem pkgs.codex empty.config.home.packages);
     assert !(lib.elem pkgs.pi-coding-agent empty.config.home.packages);
@@ -78,7 +99,12 @@ in
     assert !(empty.config.home.sessionVariables ? CODEX_HOME);
     assert !(empty.config.home.sessionVariables ? PI_CODING_AGENT_DIR);
     assert lib.all (
-      file: !(lib.hasPrefix ".config/codex/" file.target || lib.hasPrefix ".config/pi/" file.target)
+      file:
+      !(
+        lib.hasPrefix ".config/codex/" file.target
+        || lib.hasPrefix ".config/pi/" file.target
+        || lib.hasPrefix ".gemini/" file.target
+      )
     ) (builtins.attrValues empty.config.home.file);
     assert !(empty.config.home.file ? claude_skill_software-design);
     assert disabled.activationPackage.drvPath != "";
