@@ -35,7 +35,7 @@ let
   };
   antigravityOnly = mkHome {
     antigravity = true;
-    skills.software-design = "crows";
+    skills.review-github-pr = "crows";
   };
   disabled = mkHome {
     skills.missing = "missing-source";
@@ -65,7 +65,7 @@ let
     "claude_skill_handoff"
     "codex_skill_handoff"
     "pi_skill_handoff"
-    "antigravity_skill_software-design"
+    "antigravity_skill_review-github-pr"
     "antigravity_skill_handoff"
   ];
   files = integrated.config.home.file;
@@ -86,11 +86,16 @@ in
     assert
       builtins.attrNames antigravityOnly.config.home.file
       == builtins.attrNames (
-        disabled.config.home.file // { antigravity_skill_software-design = null; }
+        disabled.config.home.file
+        // {
+          antigravity_config = null;
+          antigravity_skill_review-github-pr = null;
+        }
       );
+    assert antigravityOnly.config.home.file.antigravity_config.target == ".gemini/config/AGENTS.md";
     assert
-      antigravityOnly.config.home.file.antigravity_skill_software-design.target
-      == ".gemini/antigravity-cli/skills/software-design";
+      antigravityOnly.config.home.file.antigravity_skill_review-github-pr.target
+      == ".gemini/antigravity-cli/skills/review-github-pr";
     assert !(lib.elem pkgs.antigravity-cli empty.config.home.packages);
     assert lib.elem pkgs.claude-code empty.config.home.packages;
     assert !(lib.elem pkgs.codex empty.config.home.packages);

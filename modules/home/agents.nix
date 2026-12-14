@@ -75,11 +75,15 @@ let
     };
     # Antigravity CLI documents no XDG support or config-directory variable,
     # so its state stays under ~/.gemini. The CLI-only global skill directory
-    # keeps these skills out of the Antigravity App.
+    # keeps these skills out of the Antigravity App. Global instructions have
+    # no CLI-only location; ~/.gemini/config/AGENTS.md is also read by the App.
     antigravity = {
       package = pkgs.antigravity-cli;
       environment = { };
-      files = { };
+      files.antigravity_config = {
+        source = ../../configs/agents/AGENTS.md;
+        target = "${config.home.homeDirectory}/.gemini/config/AGENTS.md";
+      };
       skillDirectory = "${config.home.homeDirectory}/.gemini/antigravity-cli/skills";
     };
   };

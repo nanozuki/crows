@@ -26,6 +26,7 @@ Pass the input path and select skills in Home Manager:
     claude = true;
     codex = true;
     pi = true;
+    antigravity = true;
 
     skillSources = {
       matt = "${inputs.matt-skills.outPath}/skills/productivity";
@@ -40,7 +41,7 @@ Pass the input path and select skills in Home Manager:
 }
 ```
 
-The three agent options are boolean enablement switches. `skillSources` maps
+The four agent options are boolean enablement switches. `skillSources` maps
 source names to skill repository roots. `skills` maps skill names to source
 names.
 
@@ -54,9 +55,13 @@ supported agent:
 | `claude` | `claude-code` | `${config.xdg.configHome}/claude` | `CLAUDE.md` | `skills` |
 | `codex` | `codex` | `${config.xdg.configHome}/codex` | `AGENTS.md` | `skills` |
 | `pi` | `pi-coding-agent` | `${config.xdg.configHome}/pi/agent` | `AGENTS.md` | `skills` |
+| `antigravity` | `antigravity-cli` | `~/.gemini` | `config/AGENTS.md` | `antigravity-cli/skills` |
 
 Claude exports `CLAUDE_CONFIG_DIR`, Codex exports `CODEX_HOME`, and pi exports
-`PI_CODING_AGENT_DIR`. The instruction files use
+`PI_CODING_AGENT_DIR`. Antigravity CLI documents no XDG support or
+configuration-directory variable, so it exports nothing and uses the fixed
+`~/.gemini` directory. Its skill directory is read only by the CLI, while
+`config/AGENTS.md` is also read by the Antigravity App. The instruction files use
 `public/configs/agents/AGENTS.md` as their source. The pi integration also owns
 `keybindings.json` from `public/configs/agents/pi_keybindings.json`.
 
